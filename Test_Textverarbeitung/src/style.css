@@ -24,3 +24,5 @@
 @media print{.work-page .manual-page-break{height:0!important}.work-page .manual-page-break::before,.work-page .manual-page-break::after{display:none}}
 
 @media screen{.work-page .tiptap>.auto-page-start{position:relative;margin-top:var(--auto-gap)!important}.work-page .tiptap>.auto-page-start::before{content:'';position:absolute;top:calc(-1 * var(--paper-gap) - 2.5cm);left:calc(-1 * var(--paper-margin-left));right:calc(-1 * var(--paper-margin-right));height:var(--paper-gap);background:#e5e9ef;pointer-events:none}}
+
+.work-page{position:relative}.repeat-hf-position{position:absolute;z-index:2;pointer-events:none}.repeat-hf{pointer-events:auto;cursor:text;overflow-wrap:anywhere}.work-page .manual-page-break::before{display:none}@media print{.repeat-hf-position{display:none}}
