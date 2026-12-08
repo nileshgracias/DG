@@ -16,7 +16,7 @@ import './style.css';
 const searchKey=new PluginKey<{query:string,matchCase:boolean}>('dgSearch');
 function findMatches(doc:import('@tiptap/pm/model').Node,query:string,matchCase:boolean){
  const result:{from:number,to:number}[]=[];if(!query)return result;
- const escaped=query.replace(/[.*+?^${}()|[\]\\]/g,'\\import './style.css';');const re=new RegExp(escaped,matchCase?'gu':'giu');
+ const escaped=Array.from(query,c=>'.*+?^${}()|[]\\'.includes(c)?'\\'+c:c).join('');const re=new RegExp(escaped,matchCase?'gu':'giu');
  doc.descendants((node,pos)=>{if(!node.isTextblock)return;let text='',positions:number[]=[];node.forEach((child,offset)=>{if(child.isText){text+=child.text||'';for(let i=0;i<child.nodeSize;i++)positions.push(pos+1+offset+i)}else{text+='\u0000';positions.push(pos+1+offset)}});for(const m of text.matchAll(re)){const i=m.index!;result.push({from:positions[i],to:positions[i+m[0].length-1]+1})}return false});return result;
 }
 const SearchExtension=Extension.create({name:'dgSearch',addProseMirrorPlugins(){return [new Plugin({key:searchKey,state:{init:()=>({query:'',matchCase:false}),apply:(tr,old)=>tr.getMeta(searchKey)||old},props:{decorations(state){const q=searchKey.getState(state);return DecorationSet.create(state.doc,q?findMatches(state.doc,q.query,q.matchCase).map(m=>Decoration.inline(m.from,m.to,{class:'dg-search-hit'})):[])}}})]}});
