@@ -42,6 +42,7 @@ const StylePreset=Extension.create({name:'stylePreset',addGlobalAttributes(){ret
 const fonts=['Calibri','Arial','Times New Roman','Verdana','Georgia','Tahoma','Courier New','Cambria'];
 
 const tabs=['Datei','Start','Einfügen','Entwurf','Layout','Referenzen','Sendungen','Überprüfen','Ansicht','Entwicklertools','Hilfe'];
+export function ArchiveDocument({document}:{document:unknown}){const editor=useEditor({extensions:[StarterKit,TextStyle,FontFamily,Color,Highlight.configure({multicolor:true}),Underline,Subscript,Superscript,FontSize,ParagraphFormat,StylePreset,SearchExtension,Table.configure({resizable:false}),TableRow,DGCell,DGHeader,DGImage.configure({allowBase64:true}),PageBreak],content:document as import('@tiptap/core').JSONContent,editable:false});React.useEffect(()=>{if(editor)editor.commands.setContent(document as import('@tiptap/core').JSONContent)},[editor,document]);return <EditorContent editor={editor}/>}
 function App(){
  const editor=useEditor({extensions:[StarterKit,TextStyle,FontFamily,Color,Highlight.configure({multicolor:true}),Underline,Subscript,Superscript,FontSize,ParagraphFormat,StylePreset,SearchExtension,Table.configure({resizable:true}),TableRow,DGCell,DGHeader,DGImage.configure({allowBase64:true}),PageBreak],content:'<p>Die digitale Welt</p><p>Computer begleiten uns in vielen Bereichen unseres Alltags.</p><p>Mit Textverarbeitung können wir Dokumente übersichtlich gestalten.</p>'});
  const [zoom,setZoom]=useState(100);
