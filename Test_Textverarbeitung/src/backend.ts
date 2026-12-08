@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 const env=(import.meta as ImportMeta & {env:Record<string,string|undefined>}).env;
-const url=env.VITE_SUPABASE_URL;
-const key=env.VITE_SUPABASE_ANON_KEY;
+const url=env.VITE_SUPABASE_URL || 'https://oxhkufpkvqlgygzpgbah.supabase.co';
+const key=env.VITE_SUPABASE_ANON_KEY || "sb_publishable_l-vCDGi8flT7GoIeA5oqrw_fKc8ESHJ";
 export const backend=url&&key?createClient(url,key):null;
 export const sessionId=new URLSearchParams(location.search).get('session');
 export type ExamState={participant_id:string;status:'waiting'|'running'|'paused'|'closed';server_time:string;remaining_seconds:number;editable:boolean;submitted_at:string|null;orange_seconds:number;red_seconds:number;tasks:unknown};
