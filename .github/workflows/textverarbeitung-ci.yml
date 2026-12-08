@@ -1,0 +1,25 @@
+name: Textverarbeitung CI
+on:
+  push:
+    paths:
+      - 'Test_Textverarbeitung/**'
+      - '.github/workflows/textverarbeitung-ci.yml'
+  pull_request:
+    paths:
+      - 'Test_Textverarbeitung/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Test_Textverarbeitung
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
