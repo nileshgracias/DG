@@ -16,7 +16,7 @@ export async function studentIdentity(){
  if(!backend)throw new Error('Backend nicht eingerichtet');
  const {data,error}=await backend.auth.getSession();
  if(error)throw error;
- if(data.session){if(!data.session.user.is_anonymous)throw new Error('Bitte separaten Schülerbrowser verwenden');return data.session.user.id;}
+ if(data.session){if(!data.session.user.is_anonymous)throw new Error('In diesem Browser bist du bereits als Lehrkraft angemeldet. Bitte öffne den Prüfungslink in einem privaten Browserfenster oder verwende einen anderen Browser.');return data.session.user.id;}
  const result=await backend.auth.signInAnonymously();
  if(result.error)throw result.error;
  if(!result.data.user)throw new Error('Anmeldung fehlgeschlagen');
